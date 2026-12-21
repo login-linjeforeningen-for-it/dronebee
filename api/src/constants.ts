@@ -19,22 +19,16 @@ const requiredEnvironmentVariables = [
     'SPOTIFY_CLIENT_SECRET'
 ]
 
-const missingVariables = requiredEnvironmentVariables.filter(
-    (key) => !process.env[key]
-)
+const missingVariables = requiredEnvironmentVariables.filter((key) => !process.env[key])
 
 if (missingVariables.length > 0) {
     throw new Error(
         'Missing essential environment variables:\n' +
-        missingVariables
-            .map((key) => `${key}: ${process.env[key] || 'undefined'}`)
-            .join('\n')
+            missingVariables.map((key) => `${key}: ${process.env[key] || 'undefined'}`).join('\n')
     )
 }
 
-const env = Object.fromEntries(
-    requiredEnvironmentVariables.map((key) => [key, process.env[key]])
-)
+const env = Object.fromEntries(requiredEnvironmentVariables.map((key) => [key, process.env[key]]))
 
 const AUTH_URL = `${env.AUTHENTIK_API_URL}/application/o/authorize/`
 const TOKEN_URL = `${env.AUTHENTIK_API_URL}/application/o/token/`

@@ -23,7 +23,7 @@ type GetContentProps = {
 }
 
 // Fills in the styret template with the relevant points.
-export default async function updateStyretTemplate({channel, isStyret, template, week}: StyretTemplateProps): Promise<string> {
+export default async function updateStyretTemplate({ channel, isStyret, template, week }: StyretTemplateProps): Promise<string> {
     if (!isStyret) {
         return template
     }
@@ -44,7 +44,7 @@ export default async function updateStyretTemplate({channel, isStyret, template,
     }
 
     // Finds the latest case number
-    let caseNumber = await getLatestCase() + 1
+    let caseNumber = (await getLatestCase()) + 1
     const messages = await meetingThread[1].messages.fetch({ limit: 100 })
     const reduced: MessageOverview = { orientations: [], discussions: [], statutes: [] }
     const year = new Date().getFullYear().toString().slice(2)
@@ -52,15 +52,15 @@ export default async function updateStyretTemplate({channel, isStyret, template,
     for (const [_, message] of messages) {
         // Checks that the message is relevant (O / D / V)
         if (message.content.startsWith('O - ')) {
-            reduced.orientations.push(await getContent({type: 'O', message, week, year }))
+            reduced.orientations.push(await getContent({ type: 'O', message, week, year }))
         }
 
         if (message.content.startsWith('D - ')) {
-            reduced.discussions.push(await getContent({type: 'D', message, week, year }))
+            reduced.discussions.push(await getContent({ type: 'D', message, week, year }))
         }
 
         if (message.content.startsWith('V - ')) {
-            reduced.statutes.push(await getContent({type: 'V', message, week, year }))
+            reduced.statutes.push(await getContent({ type: 'V', message, week, year }))
         }
     }
 
@@ -76,24 +76,30 @@ export default async function updateStyretTemplate({channel, isStyret, template,
         message.replace(`### V - ${year} - Sak: 000`, `### V - ${year} - Sak: ${caseNumber++}`)
     )
 
-    const u1 = template.replace(/### O - 00 - Sak: 000 - Tittel - Saksansvarlig: Rolle/,
-        reduced.orientations.length ? reduced.orientations.join('\n') : 'Ingen orienteringer.')
-    const u2 = u1.replace(/### D - 00 - Sak: 000 - Tittel - Saksansvarlig: Rolle/,
-        reduced.discussions.length ? reduced.discussions.join('\n') : 'Ingen diskusjonssaker.')
-    const res = u2.replace(/### V - 00 - Sak: 000 - Tittel - Saksansvarlig: Rolle/,
-        reduced.statutes.length ? reduced.statutes.join('\n') : 'Ingen vedteker.')
+    const u1 = template.replace(
+        /### O - 00 - Sak: 000 - Tittel - Saksansvarlig: Rolle/,
+        reduced.orientations.length ? reduced.orientations.join('\n') : 'Ingen orienteringer.'
+    )
+    const u2 = u1.replace(
+        /### D - 00 - Sak: 000 - Tittel - Saksansvarlig: Rolle/,
+        reduced.discussions.length ? reduced.discussions.join('\n') : 'Ingen diskusjonssaker.'
+    )
+    const res = u2.replace(
+        /### V - 00 - Sak: 000 - Tittel - Saksansvarlig: Rolle/,
+        reduced.statutes.length ? reduced.statutes.join('\n') : 'Ingen vedteker.'
+    )
 
     return res
 }
 
-async function getContent({type, message, week, year}: GetContentProps) {
+async function getContent({ type, message, week, year }: GetContentProps) {
     const content = message.content.split('\n')
     const background = content.length && content.slice(1).join('\n')?.trim().length ? `Bakgrunn:\n${content.slice(1).join('\n')}` : ''
     const attachments = message.attachments.map((attachment) => attachment.url)
     const uploadedAttachments = []
 
     for (const attachment of attachments) {
-        const result = await uploadAttachmentToWiki({attachment, week})
+        const result = await uploadAttachmentToWiki({ attachment, week })
 
         if (result?.startsWith(week)) {
             const isImage = result.includes('.png') || result.includes('.jpg') || result.includes('.jpeg') || result.includes('.gif')
@@ -103,7 +109,8 @@ async function getContent({type, message, week, year}: GetContentProps) {
 
     const assets = uploadedAttachments.length > 0 ? `\nVedlegg:\n${uploadedAttachments.join('\n')}\n` : ''
 
-    const header = `### ${type} - ${year} - Sak: 000 - ${content[0].slice(3)} - ` +
+    const header =
+        `### ${type} - ${year} - Sak: 000 - ${content[0].slice(3)} - ` +
         `Saksansvarlig: ${message.member?.displayName || message.author.username}`
     const footer = `\n- ***Notater:***\n${type === 'V' ? '- ***Vedtatt / Ikke vedtatt:***\n' : ''}<br>`
     return `${header}\n${background}\n${assets}${footer}`

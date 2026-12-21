@@ -2,12 +2,8 @@ import config from '#config'
 import { DiscordClient } from '#interfaces'
 import sendListen from '#utils/activity/sendListen.ts'
 
-export default async function checkAndHandleListenRepeats(
-    client: DiscordClient,
-    lastListens: LastListens
-) {
-    const guild = client.guilds.cache.get(config.guildId)
-        ?? await client.guilds.fetch(config.guildId).catch(() => null)
+export default async function checkAndHandleListenRepeats(client: DiscordClient, lastListens: LastListens) {
+    const guild = client.guilds.cache.get(config.guildId) ?? (await client.guilds.fetch(config.guildId).catch(() => null))
     if (!guild) {
         throw new Error('Guild missing in checkAndHandleListenRepeats, check env variables.')
     }
@@ -28,7 +24,7 @@ export default async function checkAndHandleListenRepeats(
         }
 
         // Checks what the user is listening to now
-        const spotify = presence.activities.find(a => a.type === 2 && a.name === 'Spotify')
+        const spotify = presence.activities.find((a) => a.type === 2 && a.name === 'Spotify')
         const last = lastListens.get(userId)
 
         // Still listening to Spotify
@@ -39,8 +35,8 @@ export default async function checkAndHandleListenRepeats(
             const oldStart = last.start
             const oldEnd = last.end
             const listenedDuration = new Date().getTime() - oldStart
-            const totalDuration = last.syncId ? (oldEnd - oldStart) : listenedDuration
-            const skipped = listenedDuration < (totalDuration * 2 / 3)
+            const totalDuration = last.syncId ? oldEnd - oldStart : listenedDuration
+            const skipped = listenedDuration < (totalDuration * 2) / 3
             const listen = {
                 id: spotify.syncId,
                 user: member.user.tag ?? 'Unknown',
@@ -53,7 +49,7 @@ export default async function checkAndHandleListenRepeats(
                 source: spotify.name,
                 userId: member.user.id,
                 avatar: member.user.avatar,
-                skipped,
+                skipped
             }
             const startTime = spotify.timestamps.start.getTime()
             const endTime = spotify.timestamps.end.getTime()
@@ -68,7 +64,7 @@ export default async function checkAndHandleListenRepeats(
 
                 console.log(
                     `${member.user.tag} ${isError ? 'tried to repeat' : 'repeated'} ` +
-                    `the song: ${spotify.details} by ${spotify.state}, skipped: ${skipped}`
+                        `the song: ${spotify.details} by ${spotify.state}, skipped: ${skipped}`
                 )
             } else if (spotify.syncId !== last?.syncId) {
                 // New song

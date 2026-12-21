@@ -5,9 +5,7 @@ import type { Roles } from '#interfaces'
 /**
  * Builds a new slash command with the given name, description and options
  */
-export const data = new SlashCommandBuilder()
-    .setName('log')
-    .setDescription('Logs whitelist commands in this channel.')
+export const data = new SlashCommandBuilder().setName('log').setDescription('Logs whitelist commands in this channel.')
 
 /**
  * Executes the setup command passed from Discord

@@ -16,7 +16,7 @@ const fastify = Fastify({
         base: {
             service: 'tekkom_bot_api',
             runtime: 'api',
-            environment: process.env.NODE_ENV ?? 'development',
+            environment: process.env.NODE_ENV ?? 'development'
         },
         timestamp: () => `,"time":"${new Date().toISOString()}"`,
         formatters: {
@@ -46,7 +46,7 @@ async function start() {
         await fastify.listen({ port, host: '0.0.0.0' })
         log('info', 'TekKom Bot API started', {
             event: 'api.started',
-            port,
+            port
         })
     } catch (error) {
         console.error('Error while starting API', error)

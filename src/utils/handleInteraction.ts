@@ -1,11 +1,7 @@
 import validCommands, { exceptions } from '#utils/valid.ts'
 import handleComponents from '#utils/handleComponents.ts'
 import { DiscordClient } from '#interfaces'
-import type {
-    CacheType,
-    ChatInputCommandInteraction,
-    Interaction,
-} from 'discord.js'
+import type { CacheType, ChatInputCommandInteraction, Interaction } from 'discord.js'
 
 type HandleInteractionProps = {
     interaction: Interaction<CacheType>
@@ -26,8 +22,8 @@ export default async function handleInteraction({ interaction, client }: HandleI
     }
 
     if (
-        validCommands.includes(chatInteraction.commandName)
-        || ('customId' in interaction && validCommands.includes(interaction.customId as string))
+        validCommands.includes(chatInteraction.commandName) ||
+        ('customId' in interaction && validCommands.includes(interaction.customId as string))
     ) {
         return handleComponents(chatInteraction, undefined)
     } else {
@@ -37,7 +33,6 @@ export default async function handleInteraction({ interaction, client }: HandleI
             // @ts-expect-error
             console.log(`${interaction.commandName || interaction.customId} is not a valid command in app.ts`)
         }
-
     }
 
     if (!command) {

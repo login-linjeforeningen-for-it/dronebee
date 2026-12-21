@@ -27,17 +27,16 @@ export default async function getAndSendTextChannels(client: Client): Promise<vo
             if (!channel || !channelFilter(channel)) return
             if (
                 channel.type === ChannelType.GuildText &&
-                channel.permissionsFor(guild.members.me!)?.has([
-                    PermissionsBitField.Flags.ViewChannel,
-                    PermissionsBitField.Flags.SendMessages
-                ])
+                channel
+                    .permissionsFor(guild.members.me!)
+                    ?.has([PermissionsBitField.Flags.ViewChannel, PermissionsBitField.Flags.SendMessages])
             ) {
                 data.push({
                     guildId: guild.id,
                     guildName: guild.name,
                     id: channel.id,
                     name: channel.name,
-                    category: channel.parent?.name,
+                    category: channel.parent?.name
                 })
             }
         })
@@ -45,8 +44,8 @@ export default async function getAndSendTextChannels(client: Client): Promise<vo
         const response = await fetch(`${config.api}/channels`, {
             method: 'POST',
             headers: {
-                'Authorization': `Bearer ${tekkomBotApiToken}`,
-                'btg': 'tekkom_bot',
+                Authorization: `Bearer ${tekkomBotApiToken}`,
+                btg: 'tekkom_bot',
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify(data)
@@ -56,7 +55,7 @@ export default async function getAndSendTextChannels(client: Client): Promise<vo
             throw new Error(await response.text())
         }
 
-        const result = await response.json() as { message: string }
+        const result = (await response.json()) as { message: string }
         console.log(`Get and send channels response: ${result.message}`)
     } catch (error) {
         console.log(`Error while getting and sending text channels: ${error}`)

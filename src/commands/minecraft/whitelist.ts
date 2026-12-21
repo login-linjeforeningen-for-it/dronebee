@@ -10,10 +10,7 @@ import sanitize from '#utils/sanitize.ts'
 export const data = new SlashCommandBuilder()
     .setName('whitelist')
     .setDescription('Whitelists a user on the Minecraft server!')
-    .addStringOption((option) => option
-        .setName('user')
-        .setDescription('User to whitelist')
-    )
+    .addStringOption((option) => option.setName('user').setDescription('User to whitelist'))
 
 /**
  * Executes the whitelist command passed from Discord
@@ -44,10 +41,18 @@ async function post(message: ChatInputCommandInteraction<CacheType>, name: strin
             })
 
             switch (response.status) {
-                case 304: content = `${name} is already whitelisted.`; break
-                case 418: content = `Added ${name} to the whitelist.`; break
-                case 404: content = `There is no Minecraft account named ${name}. Please try again.`; break
-                default: content = 'Please try again.'; break
+                case 304:
+                    content = `${name} is already whitelisted.`
+                    break
+                case 418:
+                    content = `Added ${name} to the whitelist.`
+                    break
+                case 404:
+                    content = `There is no Minecraft account named ${name}. Please try again.`
+                    break
+                default:
+                    content = 'Please try again.'
+                    break
             }
         })
     )

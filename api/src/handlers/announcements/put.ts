@@ -27,8 +27,10 @@ export default async function putAnnouncements(req: FastifyRequest, res: Fastify
     }
 
     if (!interval && !time) {
-        return res.status(400).send({ error: `You cannot edit an already sent 
-            announcement without also giving it a schedule to be resent.` })
+        return res.status(400).send({
+            error: `You cannot edit an already sent 
+            announcement without also giving it a schedule to be resent.`
+        })
     }
 
     const exists = await run('SELECT * FROM announcements WHERE id = $1', [id])
@@ -48,8 +50,16 @@ export default async function putAnnouncements(req: FastifyRequest, res: Fastify
                 event_id = COALESCE($10, event_id)
             WHERE id = $1;`,
             [
-                id, title, description, channel, roles, typeof embed === 'boolean' ? embed : false,
-                color || null, interval, time, event_id || null
+                id,
+                title,
+                description,
+                channel,
+                roles,
+                typeof embed === 'boolean' ? embed : false,
+                color || null,
+                interval,
+                time,
+                event_id || null
             ]
         )
 

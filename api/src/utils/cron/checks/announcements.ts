@@ -3,7 +3,7 @@ import { loadSQL } from '#utils/loadSQL.ts'
 import { CronExpressionParser } from 'cron-parser'
 
 export default async function checkAnnouncements() {
-    const query = (await loadSQL('getSentAnnouncements.sql'))
+    const query = await loadSQL('getSentAnnouncements.sql')
     const result = await run(query)
     const announcements = result.rows as RecurringAnnouncement[]
     for (const announcement of announcements) {

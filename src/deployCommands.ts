@@ -16,7 +16,7 @@ const commandFolders = readdirSync(foldersPath)
 for (const folder of commandFolders) {
     // Fetching all commands from all folders in the commands directory
     const commandsPath = join(foldersPath, folder)
-    const commandFiles = readdirSync(commandsPath).filter(file => file.endsWith('.ts'))
+    const commandFiles = readdirSync(commandsPath).filter((file) => file.endsWith('.ts'))
 
     for (const file of commandFiles) {
         const filePath = join(commandsPath, file)
@@ -46,7 +46,7 @@ const rest = new REST({ version: '10' }).setToken(token)
         console.log(`Started refreshing ${commands.length} application (/) commands.`)
 
         // Check for duplicate command names
-        const commandNames = commands.map(cmd => cmd.name)
+        const commandNames = commands.map((cmd) => cmd.name)
         const duplicates = commandNames.filter((name, index) => commandNames.indexOf(name) !== index)
 
         if (duplicates.length > 0) {
@@ -55,16 +55,10 @@ const rest = new REST({ version: '10' }).setToken(token)
         }
 
         // Refreshing all commands in specific guild
-        const data = await rest.put(
-            Routes.applicationGuildCommands(clientId, guildId),
-            { body: commands }
-        ) as RestData[]
+        const data = (await rest.put(Routes.applicationGuildCommands(clientId, guildId), { body: commands })) as RestData[]
 
         // Refreshes commands globally (takes up to 1h)
-        await rest.put(
-            Routes.applicationCommands(clientId),
-            { body: commands }
-        ) as RestData[]
+        ;(await rest.put(Routes.applicationCommands(clientId), { body: commands })) as RestData[]
 
         console.log(`Successfully reloaded ${data.length} application (/) commands.`)
     } catch (error) {

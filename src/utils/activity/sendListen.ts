@@ -14,15 +14,15 @@ export default async function sendListen({
     source,
     userId,
     avatar,
-    skipped,
-}: SendActivity): Promise<{ message: string } | { error: unknown, message: string }> {
+    skipped
+}: SendActivity): Promise<{ message: string } | { error: unknown; message: string }> {
     try {
         const response = await fetch(`${config.api}/activity/listen`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${tekkomBotApiToken}`,
-                'btg': 'tekkom_bot',
+                Authorization: `Bearer ${tekkomBotApiToken}`,
+                btg: 'tekkom_bot'
             },
             body: JSON.stringify({
                 id,
@@ -36,7 +36,7 @@ export default async function sendListen({
                 source,
                 userId,
                 avatar,
-                skipped,
+                skipped
             })
         })
 

@@ -29,9 +29,7 @@ export default fp(async (fastify) => {
     }
 
     function rebuildBuffers() {
-        fastify.cachedListenJSON = Buffer.from(
-            JSON.stringify({ ...fastify.listenCold, ...fastify.listenHot })
-        )
+        fastify.cachedListenJSON = Buffer.from(JSON.stringify({ ...fastify.listenCold, ...fastify.listenHot }))
     }
 
     async function refreshHotAndRebuild() {

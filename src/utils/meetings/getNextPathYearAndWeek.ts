@@ -1,4 +1,4 @@
-export default  function getNextPathYearAndWeek(isStyret: boolean) {
+export default function getNextPathYearAndWeek(isStyret: boolean) {
     // Current date
     const currentDate = new Date()
 
@@ -39,11 +39,11 @@ function getYearAndWeek(date: Date) {
     const d = new Date(date.getTime())
 
     // Move date to the nearest Thursday (ISO week date system)
-    d.setDate(d.getDate() + 3 - (d.getDay() + 6) % 7)
+    d.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7))
 
     // Get the first day of the year
     const firstThursday = new Date(d.getFullYear(), 0, 4)
-    firstThursday.setDate(firstThursday.getDate() - (firstThursday.getDay() + 6) % 7)
+    firstThursday.setDate(firstThursday.getDate() - ((firstThursday.getDay() + 6) % 7))
 
     // Calculate week number
     const weekNumber = Math.ceil(((d.getTime() - firstThursday.getTime()) / 86400000 + 1) / 7)

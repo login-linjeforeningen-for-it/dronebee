@@ -4,14 +4,8 @@ import getCommand, { getButtons } from '#utils/help.ts'
 export const data = new SlashCommandBuilder()
     .setName('help')
     .setDescription('Help for the bots messages')
-    .addStringOption((option) => option
-        .setName('command')
-        .setDescription('Command in question')
-    )
-    .addBooleanOption((option) => option
-        .setName('display')
-        .setDescription('Display the message')
-    )
+    .addStringOption((option) => option.setName('command').setDescription('Command in question'))
+    .addBooleanOption((option) => option.setName('display').setDescription('Display the message'))
 export async function execute(message: ChatInputCommandInteraction) {
     const command = message.options.getString('command')
     const display = message.options.getBoolean('display')

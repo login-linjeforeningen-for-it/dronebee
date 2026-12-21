@@ -7,10 +7,10 @@ export default async function preloadListenActivityQueriesHot() {
         loadSQL('getCurrentlyInspiredSongs.sql')
     ])
 
-    const [
-        currentlyListeningResult,
-        currentlyInspiredResult
-    ] = await Promise.all([run(getCurrentlyListening), run(getCurrentlyInspiredSongs)])
+    const [currentlyListeningResult, currentlyInspiredResult] = await Promise.all([
+        run(getCurrentlyListening),
+        run(getCurrentlyInspiredSongs)
+    ])
     const currentlyListening = currentlyListeningResult.rows
     const currentlyInspired = currentlyInspiredResult.rows
 

@@ -16,43 +16,21 @@ interface RemoveDebtBody {
 export const data = new SlashCommandBuilder()
     .setName('debt')
     .setDescription('Manage debt for late meetings')
-    .addSubcommand(sub =>
+    .addSubcommand((sub) =>
         sub
             .setName('add')
             .setDescription('Add debt to a user')
-            .addUserOption(option =>
-                option
-                    .setName('user')
-                    .setDescription('User to add debt to')
-                    .setRequired(true)
-            )
-            .addIntegerOption(option =>
-                option
-                    .setName('amount')
-                    .setDescription('Number of packs of snacks')
-                    .setRequired(true)
-            )
+            .addUserOption((option) => option.setName('user').setDescription('User to add debt to').setRequired(true))
+            .addIntegerOption((option) => option.setName('amount').setDescription('Number of packs of snacks').setRequired(true))
     )
-    .addSubcommand(sub =>
-        sub
-            .setName('show')
-            .setDescription('Show all debt')
-    )
-    .addSubcommand(sub =>
+    .addSubcommand((sub) => sub.setName('show').setDescription('Show all debt'))
+    .addSubcommand((sub) =>
         sub
             .setName('remove')
             .setDescription('Remove debt from a user')
-            .addUserOption(option =>
-                option
-                    .setName('user')
-                    .setDescription('User to remove debt from')
-                    .setRequired(true)
-            )
-            .addIntegerOption(option =>
-                option
-                    .setName('amount')
-                    .setDescription('Number of packs to remove (leave empty to remove all)')
-                    .setRequired(false)
+            .addUserOption((option) => option.setName('user').setDescription('User to remove debt from').setRequired(true))
+            .addIntegerOption((option) =>
+                option.setName('amount').setDescription('Number of packs to remove (leave empty to remove all)').setRequired(false)
             )
     )
 
@@ -70,8 +48,7 @@ export async function execute(interaction: ChatInputCommandInteraction) {
             return await interaction.reply({ content: 'This command can only be used in the tekkom-verv-møte channel.', ephemeral: true })
         }
     } else {
-        if (interaction.channelId !== config.tekkomVervChannelId &&
-            interaction.channelId !== PLAYHOUSE_CHANNEL_ID) {
+        if (interaction.channelId !== config.tekkomVervChannelId && interaction.channelId !== PLAYHOUSE_CHANNEL_ID) {
             return await interaction.reply({
                 content: 'This command can only be used in the tekkom-verv-møte or a playhouse channel.',
                 ephemeral: true
@@ -83,8 +60,8 @@ export async function execute(interaction: ChatInputCommandInteraction) {
 
     try {
         const headers = {
-            'Authorization': `Bearer ${config.tekkomBotApiToken}`,
-            'btg': 'tekkom_bot',
+            Authorization: `Bearer ${config.tekkomBotApiToken}`,
+            btg: 'tekkom_bot',
             'Content-Type': 'application/json'
         }
 

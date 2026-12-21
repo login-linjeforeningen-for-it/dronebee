@@ -8,7 +8,7 @@ if (!DISCORD_SAKER_TIL_STYREMOTER_CHANNEL_ID) {
 }
 
 export default async function autoCreateStyretMeetings(client: Client) {
-    const channel = await client.channels.fetch(DISCORD_SAKER_TIL_STYREMOTER_CHANNEL_ID as string) as TextChannel
+    const channel = (await client.channels.fetch(DISCORD_SAKER_TIL_STYREMOTER_CHANNEL_ID as string)) as TextChannel
 
     if (!channel) {
         throw new Error(`Channel with ID ${DISCORD_SAKER_TIL_STYREMOTER_CHANNEL_ID} not found in autoCreateStyretMeetings.ts`)

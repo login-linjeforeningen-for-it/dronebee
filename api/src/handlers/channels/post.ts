@@ -3,7 +3,7 @@ import tokenWrapper from '#utils/tokenWrapper.ts'
 import type { FastifyReply, FastifyRequest } from 'fastify'
 
 export default async function postChannels(req: FastifyRequest, res: FastifyReply) {
-    const newChannels = req.body as Channel[] ?? []
+    const newChannels = (req.body as Channel[]) ?? []
     const { valid } = await tokenWrapper(req, res, ['tekkom_bot'])
 
     if (!valid) {

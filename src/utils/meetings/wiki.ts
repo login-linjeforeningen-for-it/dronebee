@@ -4,21 +4,9 @@ import { getPage } from '#utils/meetings/wikiPage.ts'
 import getNextPathYearAndWeek from '#utils/meetings/getNextPathYearAndWeek.ts'
 import createPage from '#utils/meetings/createPage.ts'
 
-const {
-    TEKKOM_MEETINGS_URL,
-    STYRET_MEETINGS_URL,
-    WIKI_URL,
-    WIKI_STYRET_TEMPLATE_ID,
-    WIKI_TEKKOM_TEMPLATE_ID,
-} = process.env
+const { TEKKOM_MEETINGS_URL, STYRET_MEETINGS_URL, WIKI_URL, WIKI_STYRET_TEMPLATE_ID, WIKI_TEKKOM_TEMPLATE_ID } = process.env
 
-if (
-    !TEKKOM_MEETINGS_URL
-    || !STYRET_MEETINGS_URL
-    || !WIKI_URL
-    || !WIKI_STYRET_TEMPLATE_ID
-    || !WIKI_TEKKOM_TEMPLATE_ID
-) {
+if (!TEKKOM_MEETINGS_URL || !STYRET_MEETINGS_URL || !WIKI_URL || !WIKI_STYRET_TEMPLATE_ID || !WIKI_TEKKOM_TEMPLATE_ID) {
     throw new Error('Missing essential environment variables in wiki.ts')
 }
 
@@ -52,9 +40,7 @@ export default async function autoCreate({ channel, isStyret }: AutoCreateProps)
 
     const createResponse = await createPage({
         content: updatedTemplate,
-        description: isStyret
-            ? `Styremøte uke ${path.currentWeek}`
-            : `TekKom Meeting Week ${path.currentWeek}`,
+        description: isStyret ? `Styremøte uke ${path.currentWeek}` : `TekKom Meeting Week ${path.currentWeek}`,
         path: fullPath,
         tags: [
             ...(isStyret

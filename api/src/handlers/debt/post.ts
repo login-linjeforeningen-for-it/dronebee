@@ -8,7 +8,7 @@ export default async function postDebt(req: FastifyRequest, res: FastifyReply) {
         return res.status(400).send({ error: 'Unauthorized' })
     }
 
-    const { user_id, amount } = req.body as { user_id: string, amount: number }
+    const { user_id, amount } = req.body as { user_id: string; amount: number }
 
     if (!user_id || !amount) {
         return res.status(400).send({ error: 'user_id, amount must be provided.' })

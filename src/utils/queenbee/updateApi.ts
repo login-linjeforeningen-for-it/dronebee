@@ -12,8 +12,8 @@ export default async function updateApi(messages: Announcement[]) {
         const response = await fetch(`${config.api}/sent`, {
             method: 'POST',
             headers: {
-                'Authorization': `Bearer ${tekkomBotApiToken}`,
-                'btg': 'tekkom_bot',
+                Authorization: `Bearer ${tekkomBotApiToken}`,
+                btg: 'tekkom_bot',
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify(ids)

@@ -9,7 +9,7 @@ if (!DISCORD_TEKKOM_VERV_CHANNEL_ID) {
 }
 
 export default async function autoCreateTekKomMeetings(client: Client) {
-    const channel = await client.channels.fetch(DISCORD_TEKKOM_VERV_CHANNEL_ID as string) as TextChannel
+    const channel = (await client.channels.fetch(DISCORD_TEKKOM_VERV_CHANNEL_ID as string)) as TextChannel
 
     if (!channel) {
         throw new Error(`Channel with ID ${DISCORD_TEKKOM_VERV_CHANNEL_ID} not found in autoCreateTekKomMeetings.ts`)

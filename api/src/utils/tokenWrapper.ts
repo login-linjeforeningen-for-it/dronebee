@@ -4,14 +4,14 @@ import config from '#constants'
 const { USERINFO_URL } = config
 
 const tokens = {
-    'tekkom_bot': config.TEKKOM_BOT_API_TOKEN,
+    tekkom_bot: config.TEKKOM_BOT_API_TOKEN
 }
 
 export default async function tokenWrapper(
     req: FastifyRequest,
     res: FastifyReply,
     custom: string[] = []
-): Promise<{ valid: boolean, error?: string }> {
+): Promise<{ valid: boolean; error?: string }> {
     const authHeader = req.headers['authorization']
     const btg = req.headers['btg']
 

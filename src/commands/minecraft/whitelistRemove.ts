@@ -11,10 +11,7 @@ import sanitize from '#utils/sanitize.ts'
 export const data = new SlashCommandBuilder()
     .setName('whitelist_remove')
     .setDescription('Removes a user from the Minecraft whitelist!')
-    .addStringOption((option) => option
-        .setName('user')
-        .setDescription('User to remove')
-    )
+    .addStringOption((option) => option.setName('user').setDescription('User to remove'))
 
 /**
  * Executes the whitelist command passed from Discord
@@ -55,10 +52,18 @@ async function post(message: ChatInputCommandInteraction<CacheType>, name: strin
             })
 
             switch (response.status) {
-                case 304: content = `${name} is not on the whitelist.`; break
-                case 418: content = `Removed ${name} from the whitelist.`; break
-                case 404: content = `There is no Minecraft account named ${name}. Please try again.`; break
-                default: content = 'Please try again.'; break
+                case 304:
+                    content = `${name} is not on the whitelist.`
+                    break
+                case 418:
+                    content = `Removed ${name} from the whitelist.`
+                    break
+                case 404:
+                    content = `There is no Minecraft account named ${name}. Please try again.`
+                    break
+                default:
+                    content = 'Please try again.'
+                    break
             }
         })
     )

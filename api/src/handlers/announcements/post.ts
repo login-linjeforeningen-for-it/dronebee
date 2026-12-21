@@ -3,7 +3,7 @@ import tokenWrapper from '#utils/tokenWrapper.ts'
 import type { FastifyReply, FastifyRequest } from 'fastify'
 
 export default async function postAnnouncements(req: FastifyRequest, res: FastifyReply) {
-    const { title, description, channel, roles, embed, color, interval, time, event_id } = req.body as Announcement ?? {}
+    const { title, description, channel, roles, embed, color, interval, time, event_id } = (req.body as Announcement) ?? {}
     const { valid } = await tokenWrapper(req, res)
     if (!valid) {
         return res.status(400).send({ error: 'Unauthorized' })

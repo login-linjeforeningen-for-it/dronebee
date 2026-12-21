@@ -11,7 +11,7 @@ type WikiAttachmentProps = {
     week: string
 }
 
-export default async function uploadAttachmentToWiki({attachment, week}: WikiAttachmentProps) {
+export default async function uploadAttachmentToWiki({ attachment, week }: WikiAttachmentProps) {
     try {
         const response = await fetch(attachment)
 
@@ -23,17 +23,14 @@ export default async function uploadAttachmentToWiki({attachment, week}: WikiAtt
         const buffer = Buffer.from(arrayBuffer)
         const baseName = path.basename(attachment)
         const name = `${week}_${uuid(8)}_${baseName.split('?')[0]}`
-        const uploadResponse = await fetch(
-            `${WIKI_URL}/_api/sites/${WIKI_SITE_ID}/assets?fileName=${encodeURIComponent(name)}`,
-            {
-                method: 'POST',
-                headers: {
-                    'Authorization': `Bearer ${WIKIJS_TOKEN}`,
-                    'Content-Type': response.headers.get('content-type') || 'application/octet-stream'
-                },
-                body: buffer
-            }
-        )
+        const uploadResponse = await fetch(`${WIKI_URL}/_api/sites/${WIKI_SITE_ID}/assets?fileName=${encodeURIComponent(name)}`, {
+            method: 'POST',
+            headers: {
+                Authorization: `Bearer ${WIKIJS_TOKEN}`,
+                'Content-Type': response.headers.get('content-type') || 'application/octet-stream'
+            },
+            body: buffer
+        })
 
         if (!uploadResponse.ok) {
             throw new Error(`Failed to upload file: ${uploadResponse.statusText}`)
@@ -53,7 +50,7 @@ function uuid(length: number) {
     let result = ''
     while (counter < length) {
         result += characters.charAt(Math.floor(Math.random() * charactersLength))
-        counter ++
+        counter++
     }
 
     return result

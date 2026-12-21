@@ -2,7 +2,7 @@ import config from '#config'
 
 export default async function heartbeat() {
     try {
-        setInterval(async() => {
+        setInterval(async () => {
             const response = await fetch(config.heartbeat.url, {
                 method: 'POST'
             })

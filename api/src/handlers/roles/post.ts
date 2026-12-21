@@ -3,7 +3,7 @@ import tokenWrapper from '#utils/tokenWrapper.ts'
 import type { FastifyReply, FastifyRequest } from 'fastify'
 
 export default async function postRoles(req: FastifyRequest, res: FastifyReply) {
-    const newRoles = req.body as Role[] ?? []
+    const newRoles = (req.body as Role[]) ?? []
     const { valid } = await tokenWrapper(req, res, ['tekkom_bot'])
 
     if (!valid) {

@@ -6,7 +6,7 @@ import updateApi from '#utils/queenbee/updateApi.ts'
 import getAndSendRoles from '#utils/queenbee/getAndSendRoles.ts'
 
 export default async function queenbeeMonitor(client: Client) {
-    Bun.cron('* * * * *', async() => {
+    Bun.cron('* * * * *', async () => {
         getAndSendChannels(client)
         getAndSendRoles(client)
         const messages = await getMessages()

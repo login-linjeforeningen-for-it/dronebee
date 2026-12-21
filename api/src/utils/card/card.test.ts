@@ -37,10 +37,13 @@ describe('event card', () => {
     })
 
     test('closed signup hides the button, roles become a mention', async () => {
-        const card = await buildCard({
-            roles: ['42'],
-            event: { ...base, link_signup: 'https://forms.login.no/f/x', time_signup_deadline: '2020-01-01T00:00:00' }
-        }, new Date('2026-11-27T12:00:00Z'))
+        const card = await buildCard(
+            {
+                roles: ['42'],
+                event: { ...base, link_signup: 'https://forms.login.no/f/x', time_signup_deadline: '2020-01-01T00:00:00' }
+            },
+            new Date('2026-11-27T12:00:00Z')
+        )
         expect(texts(card)).toContain('Påmeldingen er stengt')
         expect(texts(card)).not.toContain('Meld deg på')
         expect(card.components[0]).toEqual({ type: 10, content: '<@&42>' })

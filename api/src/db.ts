@@ -1,16 +1,7 @@
 import pg from 'pg'
 import config from '#constants'
 
-const {
-    DB,
-    DB_USER,
-    DB_HOST,
-    DB_PASSWORD,
-    DB_PORT,
-    DB_MAX_CONN,
-    DB_IDLE_TIMEOUT_MS,
-    DB_TIMEOUT_MS
-} = config
+const { DB, DB_USER, DB_HOST, DB_PASSWORD, DB_PORT, DB_MAX_CONN, DB_IDLE_TIMEOUT_MS, DB_TIMEOUT_MS } = config
 const { Pool } = pg
 const pool = new Pool({
     user: DB_USER || 'tekkom_bot',
@@ -24,7 +15,7 @@ const pool = new Pool({
     keepAlive: true
 })
 
-pool.on('error', error => {
+pool.on('error', (error) => {
     console.warn('Postgres pool client disconnected:', error)
 })
 
@@ -34,23 +25,26 @@ function isRetryableDatabaseError(error: unknown) {
     }
 
     const code = 'code' in error ? error.code : undefined
-    if (typeof code === 'string' && [
-        '57P01',
-        '57P02',
-        '57P03',
-        '08000',
-        '08001',
-        '08003',
-        '08004',
-        '08006',
-        '08007',
-        '08P01',
-        '53300',
-        'ETIMEDOUT',
-        'ECONNRESET',
-        'ECONNREFUSED',
-        'EPIPE',
-    ].includes(code)) {
+    if (
+        typeof code === 'string' &&
+        [
+            '57P01',
+            '57P02',
+            '57P03',
+            '08000',
+            '08001',
+            '08003',
+            '08004',
+            '08006',
+            '08007',
+            '08P01',
+            '53300',
+            'ETIMEDOUT',
+            'ECONNRESET',
+            'ECONNREFUSED',
+            'EPIPE'
+        ].includes(code)
+    ) {
         return true
     }
 
@@ -89,5 +83,5 @@ export async function runOnce(query: string, params?: SQLParamType) {
 }
 
 function sleep(ms: number) {
-    return new Promise(res => setTimeout(res, ms))
+    return new Promise((res) => setTimeout(res, ms))
 }

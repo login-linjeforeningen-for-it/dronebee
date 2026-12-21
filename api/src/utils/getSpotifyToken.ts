@@ -5,10 +5,10 @@ export default async function getSpotifyToken() {
         const response = await fetch(config.SPOTIFY_API_TOKEN_URL, {
             method: 'POST',
             headers: {
-                'Authorization': `Basic ${config.SPOTIFY_API_TOKEN}`,
-                'Content-Type': 'application/x-www-form-urlencoded',
+                Authorization: `Basic ${config.SPOTIFY_API_TOKEN}`,
+                'Content-Type': 'application/x-www-form-urlencoded'
             },
-            body: 'grant_type=client_credentials',
+            body: 'grant_type=client_credentials'
         })
 
         if (!response.ok) {

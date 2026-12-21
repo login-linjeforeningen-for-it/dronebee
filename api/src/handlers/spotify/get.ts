@@ -10,10 +10,10 @@ export default async function getTrackPreview(req: FastifyRequest, res: FastifyR
     }
 
     try {
-        const { id } = req.params as { id: string } ?? {}
+        const { id } = (req.params as { id: string }) ?? {}
         const token = await getSpotifyToken()
         const response = await fetch(`${config.SPOTIFY_API_TRACK_URL}/${id}`, {
-            headers: { 'Authorization': `Bearer ${token}` }
+            headers: { Authorization: `Bearer ${token}` }
         })
 
         const data = await response.json()

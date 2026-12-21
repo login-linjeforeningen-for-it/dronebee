@@ -12,7 +12,7 @@ export default async function getDatabaseHealth(_: FastifyRequest, res: FastifyR
         return res.send({
             ok: true,
             service: 'tekkom_bot_database',
-            latency,
+            latency
         })
     } catch (error) {
         const latency = Math.max(0, Math.round(performance.now() - startedAt))
@@ -22,7 +22,7 @@ export default async function getDatabaseHealth(_: FastifyRequest, res: FastifyR
             ok: false,
             service: 'tekkom_bot_database',
             latency,
-            error: error instanceof Error ? error.message : 'Database health check failed',
+            error: error instanceof Error ? error.message : 'Database health check failed'
         })
     }
 }

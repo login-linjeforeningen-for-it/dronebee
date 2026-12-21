@@ -66,11 +66,11 @@ async function listen(message: ChatInputCommandInteraction) {
 
     const server = http.createServer((req) => {
         if (req.headers['type'] === 'death') {
-            req.on('data', chunk => {
+            req.on('data', (chunk) => {
                 textChannel.send(`**${chunk.toString()}**`)
             })
         } else {
-            req.on('data', chunk => {
+            req.on('data', (chunk) => {
                 textChannel.send(chunk.toString())
             })
         }
@@ -95,15 +95,21 @@ async function updatePlayerCount(message: ChatInputCommandInteraction) {
         let players = ''
         let topic
 
-        await Promise.allSettled(config.minecraft_servers.map(async (server) => {
-            const response = await fetch(`${config.minecraft_url}:${server.port}/${server.name}-online`)
-            const data = await response.json()
+        await Promise.allSettled(
+            config.minecraft_servers.map(async (server) => {
+                const response = await fetch(`${config.minecraft_url}:${server.port}/${server.name}-online`)
+                const data = await response.json()
 
-            switch (server.name) {
-                case 'survival': survival = data; break
-                case 'creative': creative = data; break
-            }
-        }))
+                switch (server.name) {
+                    case 'survival':
+                        survival = data
+                        break
+                    case 'creative':
+                        creative = data
+                        break
+                }
+            })
+        )
 
         const playersSurvival = survival.length
         const playersCreative = creative.length
@@ -124,7 +130,8 @@ async function updatePlayerCount(message: ChatInputCommandInteraction) {
         const online = survival.length + creative.length
 
         if (online) {
-            topic = `Logins Minecraft server. Online: ${online}\nSurvival (${survival.length})\t\t\t\t   Creative (${creative.length})\n` +
+            topic =
+                `Logins Minecraft server. Online: ${online}\nSurvival (${survival.length})\t\t\t\t   Creative (${creative.length})\n` +
                 `${players}`
         } else {
             topic = 'Logins Minecraft server. There are no players online at this time.'
@@ -137,6 +144,6 @@ async function updatePlayerCount(message: ChatInputCommandInteraction) {
         }
 
         // Waits for 5 minutes (Discord rate limit)
-        await new Promise(resolve => setTimeout(resolve, 300000))
+        await new Promise((resolve) => setTimeout(resolve, 300000))
     }
 }

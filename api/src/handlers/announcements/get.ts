@@ -16,14 +16,14 @@ type GetAnnouncements = {
 }
 
 export default async function getAnnouncements(req: FastifyRequest, res: FastifyReply) {
-    const { id, search, offset, limit, active, shouldBeSent, includePlaceholders } =  (req.query as GetAnnouncements) ?? {}
+    const { id, search, offset, limit, active, shouldBeSent, includePlaceholders } = (req.query as GetAnnouncements) ?? {}
 
     if (id) {
         const result = await run('SELECT * FROM announcements WHERE id = $1;', [id])
         return res.send(result.rows)
     }
 
-    const query = (await loadSQL('getAnnouncements.sql'))
+    const query = await loadSQL('getAnnouncements.sql')
     const offsetInt = parseInt(offset || '0', 10)
     const limitInt = parseInt(limit || '10', 10)
     const activeBool = active === 'true'

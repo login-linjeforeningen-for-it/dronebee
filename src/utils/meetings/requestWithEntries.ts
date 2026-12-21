@@ -14,19 +14,13 @@ if (!WIKI_URL || !WIKIJS_TOKEN) {
     throw new Error('Missing essential environment variables in requestWithEntries.ts')
 }
 
-export default async function requestWithRetries({
-    path,
-    method = 'GET',
-    body,
-    retries = 10,
-    delay = 1000
-}: RequestWithRetriesProps) {
+export default async function requestWithRetries({ path, method = 'GET', body, retries = 10, delay = 1000 }: RequestWithRetriesProps) {
     while (retries > 0) {
         try {
             const response = await fetch(`${WIKI_URL}/_api${path}`, {
                 method,
                 headers: {
-                    'Authorization': `Bearer ${WIKIJS_TOKEN}`,
+                    Authorization: `Bearer ${WIKIJS_TOKEN}`,
                     ...(body === undefined ? {} : { 'Content-Type': 'application/json' })
                 },
                 body: body === undefined ? undefined : JSON.stringify(body)
@@ -46,7 +40,7 @@ export default async function requestWithRetries({
             if (retries === 0) {
                 throw new Error('Exceeded maximum retries for Wiki API request', { cause: error })
             }
-            await new Promise(resolve => setTimeout(resolve, delay))
+            await new Promise((resolve) => setTimeout(resolve, delay))
             delay *= 2
         }
     }

@@ -8,7 +8,7 @@ export default async function deleteDebt(req: FastifyRequest, res: FastifyReply)
         return res.status(400).send({ error: 'Unauthorized' })
     }
 
-    const { user_id, amount } = req.body as { user_id: string, amount?: number }
+    const { user_id, amount } = req.body as { user_id: string; amount?: number }
 
     if (!user_id) {
         return res.status(400).send({ error: 'user_id must be provided.' })

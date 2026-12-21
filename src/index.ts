@@ -27,7 +27,7 @@ client.once(Events.ClientReady, async () => {
         event: 'bot.ready',
         guildId: client.guilds.cache.first()?.id,
         userId: client.user.id,
-        username: client.user.username,
+        username: client.user.username
     })
 
     setInterval(async () => {
@@ -49,43 +49,44 @@ client.on<Events.PresenceUpdate>(Events.PresenceUpdate, async (oldPresence: Pres
 
 client.login(token)
 
-client.rest.on('rateLimited', (info) => console.warn('Discord REST rate limited', {
-    event: 'discord.rate_limited',
-    route: info.route,
-    method: info.method,
-    hash: info.hash,
-    majorParameter: info.majorParameter,
-    limit: info.limit,
-    retryAfter: info.retryAfter,
-    scope: info.scope,
-})
+client.rest.on('rateLimited', (info) =>
+    console.warn('Discord REST rate limited', {
+        event: 'discord.rate_limited',
+        route: info.route,
+        method: info.method,
+        hash: info.hash,
+        majorParameter: info.majorParameter,
+        limit: info.limit,
+        retryAfter: info.retryAfter,
+        scope: info.scope
+    })
 )
 
 process.on('unhandledRejection', async (error) => {
     if ((error as { message: string }).message === 'Interaction has already been acknowledged.') {
         console.warn('Interaction has already been acknowledged.', {
-            event: 'discord.interaction_already_acknowledged',
+            event: 'discord.interaction_already_acknowledged'
         })
         return
     }
 
     console.error('Unhandled promise rejection', {
         event: 'process.unhandled_rejection',
-        error,
+        error
     })
 })
 
 process.on('uncaughtException', async (error) => {
     console.error('Uncaught exception', {
         event: 'process.uncaught_exception',
-        error,
+        error
     })
 })
 
 process.on('uncaughtExceptionMonitor', async (error) => {
     console.error('Uncaught exception monitor', {
         event: 'process.uncaught_exception_monitor',
-        error,
+        error
     })
 })
 

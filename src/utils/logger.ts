@@ -14,7 +14,7 @@ export default function log(message: ChatInputCommandInteraction<CacheType>, con
         writeJsonLog('warn', 'Whitelist log message missing guild', {
             event: 'minecraft.log_missing_guild',
             commandName: message.commandName,
-            userId: message.user.id,
+            userId: message.user.id
         })
         return
     }
@@ -23,7 +23,7 @@ export default function log(message: ChatInputCommandInteraction<CacheType>, con
         writeJsonLog('warn', 'Whitelist log message missing member', {
             event: 'minecraft.log_missing_member',
             guildId: guild.id,
-            userId: message.user.id,
+            userId: message.user.id
         })
         return
     }
@@ -43,7 +43,7 @@ export default function log(message: ChatInputCommandInteraction<CacheType>, con
             userId: message.user.id,
             username: message.user.username,
             nickname,
-            content,
+            content
         })
     }
 }

@@ -7,9 +7,9 @@ type HandleListenProps = {
     lastListens: LastListens
 }
 
-export default async function handleListens({oldPresence, newPresence, lastListens}: HandleListenProps) {
-    const oldData = oldPresence?.activities.find(a => a.type === 2 && a.name === 'Spotify')
-    const listening = newPresence.activities.find(a => a.type === 2 && a.name === 'Spotify')
+export default async function handleListens({ oldPresence, newPresence, lastListens }: HandleListenProps) {
+    const oldData = oldPresence?.activities.find((a) => a.type === 2 && a.name === 'Spotify')
+    const listening = newPresence.activities.find((a) => a.type === 2 && a.name === 'Spotify')
     const user = newPresence.user?.tag ?? 'Unknown'
     const userId = newPresence.userId
 
@@ -23,8 +23,8 @@ export default async function handleListens({oldPresence, newPresence, lastListe
 
         if (oldStart && oldEnd) {
             const listenedDuration = new Date().getTime() - oldStart.getTime()
-            const totalDuration = oldData?.syncId ? (oldEnd.getTime() - oldStart.getTime()) : listenedDuration
-            skipped = listenedDuration < (totalDuration * 2 / 3)
+            const totalDuration = oldData?.syncId ? oldEnd.getTime() - oldStart.getTime() : listenedDuration
+            skipped = listenedDuration < (totalDuration * 2) / 3
         }
 
         const listen = {

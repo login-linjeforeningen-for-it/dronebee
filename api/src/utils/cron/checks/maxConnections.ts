@@ -3,7 +3,7 @@ import run from '#db'
 
 export default async function checkMaxConnections() {
     try {
-        const result = await run('SELECT count(*) FROM pg_stat_activity WHERE backend_type = \'client backend\';')
+        const result = await run("SELECT count(*) FROM pg_stat_activity WHERE backend_type = 'client backend';")
         const connections = Number(result.rows[0].count)
         const maxRes = await run('SHOW max_connections;')
         const maxConnections = Number(maxRes.rows[0].max_connections)

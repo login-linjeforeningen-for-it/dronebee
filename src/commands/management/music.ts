@@ -1,9 +1,7 @@
 import { SlashCommandBuilder, ChatInputCommandInteraction, MessageFlags, EmbedBuilder } from 'discord.js'
 import postHide from '#utils/activity/postHide.ts'
 
-export const data = new SlashCommandBuilder()
-    .setName('music')
-    .setDescription('Hide yourself from music activity on login.no')
+export const data = new SlashCommandBuilder().setName('music').setDescription('Hide yourself from music activity on login.no')
 export async function execute(message: ChatInputCommandInteraction) {
     await whitelist(message)
 }

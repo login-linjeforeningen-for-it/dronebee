@@ -253,5 +253,4 @@ declare global {
         image: string
         song_id: string
     }
-
 }

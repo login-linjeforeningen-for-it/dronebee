@@ -6,7 +6,7 @@ const page1 = [
     'history                             History of the Discord bot',
     'info                                Info about the bot',
     'log                                 Logs whitelist commands in the current channel',
-    'notify                              Sends a notification to the Login app',
+    'notify                              Sends a notification to the Login app'
 ]
 
 const page2 = [
@@ -16,7 +16,7 @@ const page2 = [
     'tag                                 Info on how to tag a git commit',
     'version                             Displays the bots version number',
     'whitelist                           Whitelists the specified user',
-    'whitelist_remove                    Removes the specified user from the whitelist',
+    'whitelist_remove                    Removes the specified user from the whitelist'
 ]
 
 const pages = [page1, page2]

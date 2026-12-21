@@ -5,50 +5,31 @@ import { loadSQL } from '#utils/loadSQL.ts'
 import tokenWrapper from '#utils/tokenWrapper.ts'
 import type { FastifyReply, FastifyRequest } from 'fastify'
 
-export default async function postListen(
-    req: FastifyRequest,
-    res: FastifyReply
-) {
-    const {
-        id,
-        user,
-        name,
-        artist,
-        start,
-        end,
-        album,
-        image,
-        source,
-        avatar,
-        userId,
-        skipped,
-    } = (req.body as Activity) ?? {}
+export default async function postListen(req: FastifyRequest, res: FastifyReply) {
+    const { id, user, name, artist, start, end, album, image, source, avatar, userId, skipped } = (req.body as Activity) ?? {}
 
     const { valid } = await tokenWrapper(req, res, ['tekkom_bot'])
     if (!valid) {
         return res.status(400).send({ error: 'Unauthorized' })
     }
 
-    if (
-        !user || !name || !artist || !start || !end || !album || !image ||
-        !source || !avatar || !userId
-    ) {
-        console.log(`Missing those that are undefined:\n${JSON.stringify({
-            id,
-            user,
-            name,
-            artist,
-            start,
-            end,
-            album,
-            image,
-            source,
-            avatar,
-            userId
-        })}`)
-        return res
-            .status(400)
-            .send({ error: 'Please provide a valid listen activity.' })
+    if (!user || !name || !artist || !start || !end || !album || !image || !source || !avatar || !userId) {
+        console.log(
+            `Missing those that are undefined:\n${JSON.stringify({
+                id,
+                user,
+                name,
+                artist,
+                start,
+                end,
+                album,
+                image,
+                source,
+                avatar,
+                userId
+            })}`
+        )
+        return res.status(400).send({ error: 'Please provide a valid listen activity.' })
     }
 
     try {
@@ -67,13 +48,8 @@ export default async function postListen(
         let type = 'Unknown'
 
         let show: string | null = null
-        const songResult = await run(
-            'SELECT artist, album FROM songs WHERE id = $1 LIMIT 1;',
-            [id]
-        )
-        const existingSong = songResult?.rows[0] as
-            | { artist?: string | null, album?: string | null }
-            | undefined
+        const songResult = await run('SELECT artist, album FROM songs WHERE id = $1 LIMIT 1;', [id])
+        const existingSong = songResult?.rows[0] as { artist?: string | null; album?: string | null } | undefined
 
         if (existingSong?.artist && existingSong.artist !== 'Unknown') {
             artistId = existingSong.artist
@@ -85,12 +61,8 @@ export default async function postListen(
             type = 'track'
         }
 
-        const existingEpisodeResult = type === 'Unknown'
-            ? await run('SELECT show FROM episodes WHERE id = $1 LIMIT 1;', [id])
-            : null
-        const existingEpisode = existingEpisodeResult?.rows[0] as
-            | { show?: string | null }
-            | undefined
+        const existingEpisodeResult = type === 'Unknown' ? await run('SELECT show FROM episodes WHERE id = $1 LIMIT 1;', [id]) : null
+        const existingEpisode = existingEpisodeResult?.rows[0] as { show?: string | null } | undefined
 
         if (existingEpisode?.show && existingEpisode.show !== 'Unknown') {
             artistId = existingEpisode.show
@@ -104,7 +76,7 @@ export default async function postListen(
             try {
                 const token = await getSpotifyToken()
                 let response = await fetch(`${config.SPOTIFY_API_TRACK_URL}/${id}`, {
-                    headers: { Authorization: `Bearer ${token}` },
+                    headers: { Authorization: `Bearer ${token}` }
                 })
 
                 if (response.ok) {
@@ -118,13 +90,11 @@ export default async function postListen(
                     type = 'track'
                 } else {
                     response = await fetch(`${config.SPOTIFY_API_EPISODE_URL}/${id}`, {
-                        headers: { Authorization: `Bearer ${token}` },
+                        headers: { Authorization: `Bearer ${token}` }
                     })
 
                     if (!response.ok) {
-                        throw new Error(
-                            `Spotify Error, Status: ${response.status} ${await response.text()}`
-                        )
+                        throw new Error(`Spotify Error, Status: ${response.status} ${await response.text()}`)
                     }
                     const data = await response.json()
                     if (data.show?.id) {
@@ -137,7 +107,6 @@ export default async function postListen(
 
                     type = 'episode'
                 }
-
             } catch (error) {
                 console.log('Spotify lookup failed:', error)
             }
@@ -160,16 +129,10 @@ export default async function postListen(
                 const listenId = previous.rows[0].id
                 const prevSongId = previous.rows[0].song_id
                 await run('UPDATE listens SET skipped = $1 WHERE id = $2', [true, listenId])
-                const songUpdate = await run(
-                    'UPDATE songs SET skips = COALESCE(skips, 0) + 1 WHERE id = $1',
-                    [prevSongId]
-                )
+                const songUpdate = await run('UPDATE songs SET skips = COALESCE(skips, 0) + 1 WHERE id = $1', [prevSongId])
                 type = 'track'
                 if ((songUpdate.rowCount ?? 0) === 0) {
-                    await run(
-                        'UPDATE episodes SET skips = COALESCE(skips, 0) + 1 WHERE id = $1',
-                        [prevSongId]
-                    )
+                    await run('UPDATE episodes SET skips = COALESCE(skips, 0) + 1 WHERE id = $1', [prevSongId])
                     type = 'episode'
                 }
             }
@@ -222,9 +185,10 @@ export default async function postListen(
         await run(listenQuery, [userId, insertedSongId, type, start, end, normalizedSource, skipped ?? false])
 
         return res.send({
-            message: type === 'track'
-                ? `Successfully added song ${normalizedName} by ${normalizedArtist}, played by ${normalizedUser}`
-                : `Successfully added episode ${normalizedName} from show ${normalizedArtist}, played by ${normalizedUser}`,
+            message:
+                type === 'track'
+                    ? `Successfully added song ${normalizedName} by ${normalizedArtist}, played by ${normalizedUser}`
+                    : `Successfully added episode ${normalizedName} from show ${normalizedArtist}, played by ${normalizedUser}`
         })
     } catch (error) {
         console.log(`Database error: ${JSON.stringify(error)}`)

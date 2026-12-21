@@ -1,10 +1,4 @@
-export function humanToSchedule(
-    interval: string,
-    minute: string = '0',
-    hour: string = '0',
-    day: string = '1',
-    week: string = '0'
-) {
+export function humanToSchedule(interval: string, minute: string = '0', hour: string = '0', day: string = '1', week: string = '0') {
     let output
 
     if (isValidCronExpr(interval)) {

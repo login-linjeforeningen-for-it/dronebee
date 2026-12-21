@@ -19,7 +19,7 @@ export default async function templates(thread: ThreadChannel) {
             'Kapasitet:',
             'Hvordan du ønsker at det skal promoteres:',
             'Ved å ikke følge malen, så vil ikke arrangementet bli promotert:',
-            '```',
+            '```'
         ]
         const content = lines.join('\n')
         return await thread.send({ content })
@@ -38,9 +38,9 @@ export default async function templates(thread: ThreadChannel) {
             'Denne linjen og resten av meldingen er innholdet i saken.',
             '```',
             'Dersom du ønsker å redigere en sak må du redigere samme melding. ' +
-            'Flere meldinger for samme sak vil ikke komme med. ' +
-            'Meldinger uten type vil heller ikke komme med. ' +
-            'Slike meldinger antas å være urelevant diskusjon.',
+                'Flere meldinger for samme sak vil ikke komme med. ' +
+                'Meldinger uten type vil heller ikke komme med. ' +
+                'Slike meldinger antas å være urelevant diskusjon.'
         ].join('\n')
         return await thread.send({ content })
     }

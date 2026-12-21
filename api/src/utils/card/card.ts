@@ -20,7 +20,7 @@ export type WorkerbeeEvent = {
     image_banner?: string | null
     capacity?: number | null
     is_full?: boolean
-    category?: { name_no?: string, color?: string | null } | null
+    category?: { name_no?: string; color?: string | null } | null
     location?: {
         name_no?: string | null
         name_en?: string | null
@@ -30,7 +30,7 @@ export type WorkerbeeEvent = {
         mazemap_campus_id?: number | null
         mazemap_poi_id?: number | null
     } | null
-    rule?: { name_no?: string | null, description_no?: string | null } | null
+    rule?: { name_no?: string | null; description_no?: string | null } | null
     organization?: { name_no?: string | null } | null
 }
 
@@ -43,7 +43,7 @@ export type CardInput = {
 }
 
 type Component = Record<string, unknown>
-export type Card = { components: Component[], banner?: Buffer }
+export type Card = { components: Component[]; banner?: Buffer }
 
 export const BANNER_NAME = 'banner.png'
 const ORANGE = '#fd8738'
@@ -57,11 +57,14 @@ export async function getEvent(id: number | string) {
         throw new Error(`Workerbee event ${id}: ${res.status}`)
     }
 
-    return await res.json() as WorkerbeeEvent
+    return (await res.json()) as WorkerbeeEvent
 }
 
 export default async function buildCard(input: CardInput, now = new Date()): Promise<Card> {
-    const mention = input.roles?.filter(Boolean).map(id => `<@&${id}>`).join(' ')
+    const mention = input.roles
+        ?.filter(Boolean)
+        .map((id) => `<@&${id}>`)
+        .join(' ')
     const card = input.event ? await eventCard(input.event, now) : plainCard(input)
     if (mention) {
         card.components.unshift({ type: 10, content: mention })
@@ -83,12 +86,18 @@ export function toHex(css?: string | null): string {
 
     const hex = css.match(/#([0-9a-f]{6}|[0-9a-f]{3})\b/i)?.[1] ?? css.match(/^([0-9a-f]{6})$/i)?.[1]
     if (hex) {
-        return '#' + (hex.length === 3 ? [...hex].map(c => c + c).join('') : hex).toLowerCase()
+        return '#' + (hex.length === 3 ? [...hex].map((c) => c + c).join('') : hex).toLowerCase()
     }
 
     const rgb = css.match(/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/i)
     if (rgb) {
-        return '#' + rgb.slice(1, 4).map(n => (+n).toString(16).padStart(2, '0')).join('')
+        return (
+            '#' +
+            rgb
+                .slice(1, 4)
+                .map((n) => (+n).toString(16).padStart(2, '0'))
+                .join('')
+        )
     }
 
     const hsl = css.match(/hsla?\(\s*([\d.]+)[,\s]+([\d.]+)%[,\s]+([\d.]+)%/i)
@@ -98,7 +107,16 @@ export function toHex(css?: string | null): string {
             const k = (n + h / 30) % 12
             return l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1))
         }
-        return '#' + [0, 8, 4].map(n => Math.round(f(n) * 255).toString(16).padStart(2, '0')).join('')
+        return (
+            '#' +
+            [0, 8, 4]
+                .map((n) =>
+                    Math.round(f(n) * 255)
+                        .toString(16)
+                        .padStart(2, '0')
+                )
+                .join('')
+        )
     }
 
     return ORANGE
@@ -153,15 +171,22 @@ async function eventCard(e: WorkerbeeEvent, now: Date): Promise<Card> {
         ...(e.id ? [link('Se arrangement', `https://login.no/events/${e.id}`)] : []),
         ...(loc?.url ? [link('Kart', loc.url, '🗺️')] : []),
         ...(e.link_discord ? [link('Discord', e.link_discord)] : []),
-        ...(e.link_stream ? [link('Stream', e.link_stream, '📺')] : []),
+        ...(e.link_stream ? [link('Stream', e.link_stream, '📺')] : [])
     ].slice(0, 5)
 
     const components: Component[] = [
         { type: 12, items: [{ media: { url: image ?? `attachment://${BANNER_NAME}` } }] },
-        { type: 10, content: `# ${e.canceled ? '❌ AVLYST – ' : ''}${title}` },
+        { type: 10, content: `# ${e.canceled ? '❌ AVLYST – ' : ''}${title}` }
     ]
     if (clean(e.description_no)) components.push({ type: 10, content: clip(clean(e.description_no), 1800) })
-    if (informational) components.push({ type: 10, content: clip(informational, 400).split('\n').map(l => `> ${l}`).join('\n') })
+    if (informational)
+        components.push({
+            type: 10,
+            content: clip(informational, 400)
+                .split('\n')
+                .map((l) => `> ${l}`)
+                .join('\n')
+        })
     if (rules) components.push({ type: 10, content: `**${e.rule?.name_no?.trim() || 'Regler'}**\n${clip(rules, 600)}` })
     components.push(LINE, { type: 10, content: info.join('\n') })
     if (clean(e.description_en)) {
@@ -171,11 +196,11 @@ async function eventCard(e: WorkerbeeEvent, now: Date): Promise<Card> {
 
     return {
         components: [{ type: 17, accent_color: hexToInt(e.canceled ? '#d62f43' : color), components }],
-        banner,
+        banner
     }
 }
 
-function when(type: string | null | undefined, start: Date, end: Date): { text: string, card: DateCard } {
+function when(type: string | null | undefined, start: Date, end: Date): { text: string; card: DateCard } {
     const sameDay = ymd(start) === ymd(end)
     const overnight = !sameDay && +end - +start < 864e5 && Number(end.toLocaleString('en-GB', { ...TZ, hour: '2-digit' })) < 7
     const multi = !sameDay && !overnight
@@ -191,9 +216,7 @@ function when(type: string | null | undefined, start: Date, end: Date): { text: 
     }
 
     if (type === 'whole_day') {
-        return multi
-            ? { text: `${dayLong(start)} – ${dayLong(end).toLowerCase()}`, card: range }
-            : { text: dayLong(start), card: single }
+        return multi ? { text: `${dayLong(start)} – ${dayLong(end).toLowerCase()}`, card: range } : { text: dayLong(start), card: single }
     }
 
     if (type === 'no_end') {
@@ -214,9 +237,10 @@ function place(loc: WorkerbeeEvent['location']) {
         return null
     }
 
-    const url = loc.type === 'mazemap' && loc.mazemap_poi_id
-        ? `https://use.mazemap.com/#v=1&campusid=${loc.mazemap_campus_id}&sharepoitype=poi&sharepoi=${loc.mazemap_poi_id}`
-        : loc.url || null
+    const url =
+        loc.type === 'mazemap' && loc.mazemap_poi_id
+            ? `https://use.mazemap.com/#v=1&campusid=${loc.mazemap_campus_id}&sharepoitype=poi&sharepoi=${loc.mazemap_poi_id}`
+            : loc.url || null
     return { name, full: loc.address_street ? `${name}, ${loc.address_street.trim()}` : name, url }
 }
 
@@ -240,7 +264,10 @@ function link(label: string, url: string, emoji?: string) {
 }
 
 function clean(s?: string | null) {
-    return (s ?? '').replace(/\r/g, '').replace(/\n{3,}/g, '\n\n').trim()
+    return (s ?? '')
+        .replace(/\r/g, '')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim()
 }
 
 function clip(s: string, max: number) {
@@ -261,7 +288,9 @@ function cap(s: string) {
 }
 
 function dayLong(d: Date) {
-    return cap(`${d.toLocaleDateString('nb-NO', { ...TZ, weekday: 'long' })} ${d.toLocaleDateString('nb-NO', { ...TZ, day: 'numeric', month: 'long' })}`)
+    return cap(
+        `${d.toLocaleDateString('nb-NO', { ...TZ, weekday: 'long' })} ${d.toLocaleDateString('nb-NO', { ...TZ, day: 'numeric', month: 'long' })}`
+    )
 }
 
 function hm(d: Date) {
@@ -269,7 +298,10 @@ function hm(d: Date) {
 }
 
 function part(d: Date, options: Intl.DateTimeFormatOptions) {
-    return d.toLocaleString('nb-NO', { ...TZ, ...options }).replace('.', '').toUpperCase()
+    return d
+        .toLocaleString('nb-NO', { ...TZ, ...options })
+        .replace('.', '')
+        .toUpperCase()
 }
 
 function ymd(d: Date) {

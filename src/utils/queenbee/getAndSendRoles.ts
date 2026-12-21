@@ -11,7 +11,7 @@ const guild = config.guildId
  */
 export default async function getAndSendRoles(client: Client): Promise<void> {
     const GUILD_ID = guild
-    const data: { name: string, id: string, color: string }[] = []
+    const data: { name: string; id: string; color: string }[] = []
 
     try {
         const guild = client.guilds.cache.get(GUILD_ID)
@@ -36,8 +36,8 @@ export default async function getAndSendRoles(client: Client): Promise<void> {
         const response = await fetch(`${config.api}/roles`, {
             method: 'POST',
             headers: {
-                'Authorization': `Bearer ${tekkomBotApiToken}`,
-                'btg': 'tekkom_bot',
+                Authorization: `Bearer ${tekkomBotApiToken}`,
+                btg: 'tekkom_bot',
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify(data)
@@ -47,7 +47,7 @@ export default async function getAndSendRoles(client: Client): Promise<void> {
             throw new Error(await response.text())
         }
 
-        const result = await response.json() as { message: string }
+        const result = (await response.json()) as { message: string }
         console.log(`Get and send roles response: ${result.message}`)
     } catch (error) {
         console.log(`Error while getting and sending roles: ${error}`)
