@@ -1,8 +1,7 @@
 import { REST, Routes } from 'discord.js'
 import config from '#config'
 import { readdirSync } from 'fs'
-import { fileURLToPath } from 'url'
-import { join, dirname } from 'path'
+import { join } from 'path'
 
 const clientId = config.clientId
 const guildId = config.guildId
@@ -11,9 +10,7 @@ const token = config.token
 const commands = []
 
 // Fetching folders inside of the commands folder
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = dirname(__filename)
-const foldersPath = join(__dirname, 'commands')
+const foldersPath = join(import.meta.dir, 'commands')
 const commandFolders = readdirSync(foldersPath)
 
 for (const folder of commandFolders) {

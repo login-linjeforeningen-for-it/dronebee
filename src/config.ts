@@ -1,7 +1,3 @@
-import { envLoad } from 'utilbee'
-
-envLoad({ path: '.env' })
-
 // Destructures the environment variables
 const {
     RUNNING_ID,

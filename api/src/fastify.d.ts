@@ -2,7 +2,7 @@ import 'fastify'
 
 declare module 'fastify' {
     interface FastifyInstance {
-        favicon: Buffer
+        favicon: Uint8Array
         listenHot: object
         listenCold: object
     }

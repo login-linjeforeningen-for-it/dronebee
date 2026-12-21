@@ -1,9 +1,6 @@
 import { Client, TextChannel } from 'discord.js'
 import autoCreate from '#utils/meetings/wiki.ts'
 import getNextPathYearAndWeek from '#utils/meetings/getNextPathYearAndWeek.ts'
-import { envLoad } from 'utilbee'
-
-envLoad({ path: '.env' })
 
 const { DISCORD_TEKKOM_VERV_CHANNEL_ID } = process.env
 

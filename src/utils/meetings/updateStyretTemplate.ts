@@ -49,7 +49,6 @@ export default async function updateStyretTemplate({channel, isStyret, template,
     const reduced: MessageOverview = { orientations: [], discussions: [], statutes: [] }
     const year = new Date().getFullYear().toString().slice(2)
 
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     for (const [_, message] of messages) {
         // Checks that the message is relevant (O / D / V)
         if (message.content.startsWith('O - ')) {

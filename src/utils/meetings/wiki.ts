@@ -3,9 +3,6 @@ import updateStyretTemplate from '#utils/meetings/updateStyretTemplate.ts'
 import { getPage } from '#utils/meetings/wikiPage.ts'
 import getNextPathYearAndWeek from '#utils/meetings/getNextPathYearAndWeek.ts'
 import createPage from '#utils/meetings/createPage.ts'
-import { envLoad } from 'utilbee'
-
-envLoad({ path: '.env' })
 
 const {
     TEKKOM_MEETINGS_URL,

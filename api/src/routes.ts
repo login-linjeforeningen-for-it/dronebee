@@ -19,7 +19,6 @@ import postDebt from './handlers/debt/post.ts'
 import deleteDebt from './handlers/debt/delete.ts'
 import getDatabaseHealth from './handlers/health/getDatabase.ts'
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export default async function apiRoutes(fastify: FastifyInstance, _: FastifyPluginOptions) {
     // index
     fastify.get('/', getIndex)

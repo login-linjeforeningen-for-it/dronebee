@@ -5,9 +5,7 @@
   "scripts": {
     "dev": "bun --watch src/index.ts",
     "start": "bun src/index.ts",
-    "lint": "eslint ./src",
-    "lint:fix": "eslint --fix ./src",
-    "typecheck": "tsc --noEmit"
+    "verify": "bun lint --max-warnings 0 src && bun fmt --check src && bun check && bun --env-file=test.env test src"
   },
   "keywords": [],
   "type": "module",
@@ -18,18 +16,13 @@
     "@fastify/cors": "^11.4.3",
     "@resvg/resvg-js": "^2.6.2",
     "cron-parser": "^5.10.7",
-    "fastify": "^5.12.9",
+    "fastify": "^5.12.10",
     "pg": "^8.23.1",
     "utilbee": "^1.4.9"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@stylistic/eslint-plugin": "^6.1.0",
     "@types/bun": "^1.4.5",
-    "@types/pg": "^8.23.1",
-    "eslint": "^10.17.0",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.75.0"
+    "@types/pg": "^8.23.1"
   },
   "imports": {
     "#utils/*": "./src/utils/*",

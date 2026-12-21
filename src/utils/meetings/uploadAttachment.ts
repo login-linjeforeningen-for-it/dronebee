@@ -1,7 +1,4 @@
 import path from 'path'
-import { envLoad } from 'utilbee'
-
-envLoad({ path: '.env' })
 
 const { WIKIJS_TOKEN, WIKI_URL, WIKI_SITE_ID } = process.env
 

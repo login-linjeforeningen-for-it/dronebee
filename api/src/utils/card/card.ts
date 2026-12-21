@@ -261,7 +261,7 @@ function cap(s: string) {
 }
 
 function dayLong(d: Date) {
-    return cap(d.toLocaleDateString('nb-NO', { ...TZ, weekday: 'long', day: 'numeric', month: 'long' }))
+    return cap(`${d.toLocaleDateString('nb-NO', { ...TZ, weekday: 'long' })} ${d.toLocaleDateString('nb-NO', { ...TZ, day: 'numeric', month: 'long' })}`)
 }
 
 function hm(d: Date) {

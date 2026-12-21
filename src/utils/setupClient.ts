@@ -1,6 +1,5 @@
 import { readdirSync } from 'fs'
-import { fileURLToPath } from 'url'
-import { join, dirname } from 'path'
+import { join } from 'path'
 import {
     Client,
     Collection,
@@ -8,9 +7,6 @@ import {
     Partials,
 } from 'discord.js'
 import { DiscordClient } from '#interfaces'
-
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = dirname(__filename)
 
 export default async function setupClient() {
     const client = new Client({
@@ -32,7 +28,7 @@ export default async function setupClient() {
     }) as DiscordClient
 
     client.commands = new Collection()
-    const foldersPath = join(__dirname, '..', 'commands')
+    const foldersPath = join(import.meta.dir, '..', 'commands')
     const commandFolders = readdirSync(foldersPath)
 
     for (const folder of commandFolders) {

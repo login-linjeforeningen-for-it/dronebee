@@ -3,8 +3,6 @@ import Fastify from 'fastify'
 import apiRoutes from './routes.ts'
 import cron from './utils/cron/cron.ts'
 import fp from './utils/fp.ts'
-import fs from 'fs'
-import path from 'path'
 import { installJsonConsoleLogger, log } from './utils/jsonLogger.ts'
 
 import getIndex from './handlers/index/getIndex.ts'
@@ -30,7 +28,7 @@ const fastify = Fastify({
 })
 
 fastify.decorate('cachedListenJSON', Buffer.from(''))
-fastify.decorate('favicon', fs.readFileSync(path.join(process.cwd(), 'public', 'favicon.ico')))
+fastify.decorate('favicon', await Bun.file('public/favicon.ico').bytes())
 fastify.register(cors, {
     origin: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'HEAD']

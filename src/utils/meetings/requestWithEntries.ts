@@ -1,4 +1,3 @@
-import { envLoad } from 'utilbee'
 import logStack from '#utils/meetings/logStack.ts'
 
 type RequestWithRetriesProps = {
@@ -8,8 +7,6 @@ type RequestWithRetriesProps = {
     retries?: number
     delay?: number
 }
-
-envLoad({ path: '.env' })
 
 const { WIKI_URL, WIKIJS_TOKEN } = process.env
 
