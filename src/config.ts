@@ -16,7 +16,6 @@ const {
     DISCORD_SERVICE_MONITORING_CHANNEL_ID,
     TEKKOM_BOT_API_URL,
     TEKKOM_BOT_API_TOKEN,
-    HEARTBEAT_URL,
     KUBERNETES_SERVICE_PORT,
     DISCORD_TEKKOM_VERV_CHANNEL_ID
 } = process.env
@@ -38,8 +37,7 @@ if (
     !MINECRAFT_CREATIVE_PORT ||
     !MINECRAFT_PORT ||
     !TEKKOM_BOT_API_URL ||
-    !TEKKOM_BOT_API_TOKEN ||
-    !HEARTBEAT_URL
+    !TEKKOM_BOT_API_TOKEN
 ) {
     throw new Error('Missing essential environment variables in config.')
 }
@@ -67,10 +65,6 @@ const config = {
     ],
     api: TEKKOM_BOT_API_URL,
     tekkomBotApiToken: TEKKOM_BOT_API_TOKEN,
-    heartbeat: {
-        url: HEARTBEAT_URL,
-        interval: 60000
-    },
     kubernetesServicePort: KUBERNETES_SERVICE_PORT,
     tekkomVervChannelId: DISCORD_TEKKOM_VERV_CHANNEL_ID
 }

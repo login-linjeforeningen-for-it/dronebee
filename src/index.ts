@@ -4,7 +4,6 @@ import autoCreateTekKomMeetings from '#utils/meetings/autoCreateTekKomMeetings.t
 import autoCreateStyretMeetings from '#utils/meetings/autoCreateStyretMeetings.ts'
 import channelTemplates from '#utils/channelTemplates.ts'
 import queenbeeMonitor from '#utils/queenbee/queenbeeMonitor.ts'
-import heartbeat from '#utils/heartbeat/heartbeat.ts'
 import handleListens from '#utils/activity/handleListens.ts'
 import checkAndHandleListenRepeats from '#utils/activity/checkAndHandleListenRepeats.ts'
 import handleInteraction from '#utils/handleInteraction.ts'
@@ -22,7 +21,6 @@ client.once(Events.ClientReady, async () => {
     autoCreateTekKomMeetings(client)
     autoCreateStyretMeetings(client)
     queenbeeMonitor(client)
-    heartbeat()
     log('info', 'Discord bot ready', {
         event: 'bot.ready',
         guildId: client.guilds.cache.first()?.id,

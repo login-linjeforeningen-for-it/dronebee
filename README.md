@@ -63,7 +63,6 @@ All variables go in the root `.env` file.
 | `MINECRAFT_PORT`                       | Default Minecraft port                             |
 | `TEKKOM_BOT_API_URL`                   | URL of the bot's own API                           |
 | `TEKKOM_BOT_API_TOKEN`                 | Token for the bot's own API                        |
-| `HEARTBEAT_URL`                        | Uptime heartbeat URL                               |
 | `RUNNING_ID`                           | Unique ID for this running instance                |
 | `DB`                                   | Postgres database name                             |
 | `DB_HOST`                              | Postgres host                                      |
