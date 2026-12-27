@@ -38,7 +38,7 @@ export default async function postAnnouncements(req: FastifyRequest, res: Fastif
         const name = title?.[0] ?? `for event ${event_id}`
         return res.send({ message: `Successfully added announcement ${name}${interval ? ` with interval ${interval}` : ''}.` })
     } catch (error) {
-        console.log(`Database error: ${JSON.stringify(error)}`)
+        console.log('Database error:', error)
         return res.status(500).send({ error: 'Internal Server Error' })
     }
 }

@@ -37,7 +37,7 @@ export default async function deleteDebt(req: FastifyRequest, res: FastifyReply)
 
         return res.send({ message: 'Debt removed successfully.' })
     } catch (error) {
-        console.log(`Database error: ${JSON.stringify(error)}`)
+        console.log('Database error:', error)
         return res.status(500).send({ error: 'Internal Server Error' })
     }
 }

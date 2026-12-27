@@ -40,11 +40,27 @@ const REDACTED_KEYS = [
     'api_key'
 ]
 
+const SECRET_PATTERNS: [RegExp, string][] = [
+    [/\b(Bearer|Basic|Bot)\s+[\w.~+/=-]{16,}/gi, '$1 [REDACTED]'],
+    [/\/(webhooks|interactions)\/(\d+)\/[\w-]+/gi, '/$1/$2/[REDACTED]'],
+    [/\b[\w-]{20,}\.[\w-]{6,}\.[\w-]{20,}/g, '[REDACTED]'],
+    [/:\/\/[^\s/@]+@/g, '://[REDACTED]@'],
+    [/([?&][\w-]*(?:token|key|secret|password)=)[^&\s"]+/gi, '$1[REDACTED]']
+]
+
+function redactText(text: string) {
+    return SECRET_PATTERNS.reduce((result, [pattern, replacement]) => result.replace(pattern, replacement), text)
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
     return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
 function redactValue(value: unknown): unknown {
+    if (value instanceof Error) {
+        return serializeError(value)
+    }
+
     if (Array.isArray(value)) {
         return value.map(redactValue)
     }
@@ -135,7 +151,7 @@ function getOrigin() {
 }
 
 function write(entry: JsonLogEntry) {
-    process.stdout.write(`${JSON.stringify(entry)}\n`)
+    process.stdout.write(`${JSON.stringify(entry, (_, value) => (typeof value === 'string' ? redactText(value) : value))}\n`)
 }
 
 export function log(level: LogLevel, msg: string, context?: Record<string, unknown>) {

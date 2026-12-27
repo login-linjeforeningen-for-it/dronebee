@@ -26,7 +26,7 @@ export default async function postSentAnnouncements(req: FastifyRequest, res: Fa
 
         return res.send({ message: `Successfully updated ${ids.length} announcements.` })
     } catch (error) {
-        console.log(`Database error: ${JSON.stringify(error)}`)
+        console.log('Database error:', error)
         return res.status(500).send({ error: 'Internal Server Error' })
     }
 }

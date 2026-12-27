@@ -165,7 +165,7 @@ export default async function postListen(req: FastifyRequest, res: FastifyReply)
                     }
                 }
             } catch (error) {
-                console.log(`Error with currently listens: ${JSON.stringify(error)}`)
+                console.log('Error with currently listens:', error)
             }
 
             await run(artistQuery, [artistId || 'Unknown', trackArtistName])
@@ -191,7 +191,7 @@ export default async function postListen(req: FastifyRequest, res: FastifyReply)
                     : `Successfully added episode ${normalizedName} from show ${normalizedArtist}, played by ${normalizedUser}`
         })
     } catch (error) {
-        console.log(`Database error: ${JSON.stringify(error)}`)
+        console.log('Database error:', error)
         return res.status(500).send({ error: 'Internal Server Error' })
     }
 }
