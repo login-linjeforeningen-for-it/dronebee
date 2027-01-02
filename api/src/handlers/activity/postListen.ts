@@ -75,7 +75,7 @@ export default async function postListen(req: FastifyRequest, res: FastifyReply)
         if (shouldQuerySpotify) {
             try {
                 const token = await getSpotifyToken()
-                let response = await fetch(`${config.SPOTIFY_API_TRACK_URL}/${id}`, {
+                let response = await fetch(`${config.SPOTIFY_API_TRACK_URL}/${encodeURIComponent(id)}`, {
                     headers: { Authorization: `Bearer ${token}` }
                 })
 
@@ -89,7 +89,7 @@ export default async function postListen(req: FastifyRequest, res: FastifyReply)
                     }
                     type = 'track'
                 } else {
-                    response = await fetch(`${config.SPOTIFY_API_EPISODE_URL}/${id}`, {
+                    response = await fetch(`${config.SPOTIFY_API_EPISODE_URL}/${encodeURIComponent(id)}`, {
                         headers: { Authorization: `Bearer ${token}` }
                     })
 
